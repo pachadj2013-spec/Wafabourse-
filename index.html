@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WafaInvest</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101722;color:#edf2f7;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{color:#54d6a0;margin:0;font-size:25px}
+small{color:#9ba9b9}
+.card{background:#1b2736;border:1px solid #29394c;border-radius:15px;padding:17px;margin-bottom:14px}
+.total{font-size:30px;font-weight:bold;margin:12px 0;color:#54d6a0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h2{font-size:17px;margin:5px 0 15px}
+.value{font-size:19px;font-weight:bold;margin-top:8px}
+.loss{color:#ff7373}
+.green{color:#54d6a0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:12px 5px;border-bottom:1px solid #344354}
+th{color:#9ba9b9}
+button{background:#54d6a0;color:#102019;border:0;border-radius:9px;padding:12px;font-weight:bold;width:100%;margin-top:12px}
+input{width:100%;background:#101722;color:white;border:1px solid #40536a;padding:11px;border-radius:8px;margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>WafaInvest</h1>
+<small>Bolsa de Casablanca · MAD</small>
+</div>
+<div>📊</div>
+</header>
+
+<div class="card">
+<small>Patrimonio total</small>
+<div class="total" id="patrimonio">28.417,02 MAD</div>
+<div class="grid">
+<div>
+<small>Efectivo disponible</small>
+<div class="value">10.027,02</div>
+</div>
+<div>
+<small>Valor acciones</small>
+<div class="value">18.390,00</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Resultado de cartera</h2>
+<div class="grid">
+<div>
+<small>Ganancia / pérdida</small>
+<div class="value loss">-1.418,22 MAD</div>
+</div>
+<div>
+<small>Rentabilidad</small>
+<div class="value loss">-7,16%</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Mi cartera</h2>
+<table>
+<thead>
+<tr><th>Acción</th><th>Cantidad</th><th>Valor MAD</th></tr>
+</thead>
+<tbody id="acciones">
+<tr><td>SMI</td><td>3</td><td>10.560</td></tr>
+<tr><td>AKDITAL</td><td>3</td><td>3.030</td></tr>
+<tr><td>LAPROPHAN</td><td>15</td><td>4.800</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>Dividendos</h2>
+<div class="value">0,00 MAD</div>
+<small>Dividendos registrados</small>
+</div>
+
+<div class="card">
+<h2>Actualizar cotizaciones</h2>
+<small>Los precios se actualizarán cuando conectemos una fuente de datos de Bolsa de Casablanca.</small>
+<button onclick="alert('Pendiente de conectar la fuente de cotizaciones.')">Actualizar precios</button>
+</div>
+
+<div class="card">
+<h2>Mis notas</h2>
+<input id="nota" placeholder="Escribe una nota de inversión">
+<button onclick="guardar()">Guardar nota</button>
+<div id="notas"></div>
+</div>
+
+<script>
+function guardar(){
+ const n=document.getElementById('nota');
+ if(!n.value.trim())return;
+ const notas=JSON.parse(localStorage.getItem('wafaNotas')||'[]');
+ notas.push(n.value);
+ localStorage.setItem('wafaNotas',JSON.stringify(notas));
+ n.value='';
+ mostrar();
+}
+function mostrar(){
+ const notas=JSON.parse(localStorage.getItem('wafaNotas')||'[]');
+ document.getElementById('notas').innerHTML=notas.map(x=>'<p>'+x.replace(/</g,'&lt;')+'</p>').join('');
+}
+mostrar();
+</script>
+</body>
+</html>
